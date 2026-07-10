@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexxx Travel & Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --ink:#0B2027;
+  --teal:#114B54;
+  --teal-light:#1B6B76;
+  --gold:#E8A33D;
+  --coral:#E1573F;
+  --sand:#F6F1E7;
+  --sand-deep:#EDE4D2;
+  --white:#FFFFFF;
+  --line:rgba(11,32,39,0.12);
+  --muted:#6B7A7D;
+  --radius:14px;
+  --shadow:0 18px 40px rgba(11,32,39,0.14);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Public Sans', sans-serif;
+  background:var(--sand);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+button{font-family:inherit; cursor:pointer;}
+.container{max-width:1180px; margin:0 auto; padding:0 28px;}
+.view{display:none;}
+.view.active{display:block;}
+
+/* ===== NAV ===== */
+.nav{
+  position:sticky; top:0; z-index:200;
+  background:rgba(246,241,231,0.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1180px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:24px;}
+.logo{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:700; font-size:22px; color:var(--ink);}
+.logo-mark{width:34px; height:34px; border-radius:50%; background:var(--teal); position:relative; flex-shrink:0; background-size:cover; background-position:center;}
+.logo-mark::after{content:"✈"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:15px; transform:rotate(35deg);}
+.logo-mark.custom::after{content:none;}
+.nav-links{display:flex; gap:28px; font-size:14.5px; font-weight:600;}
+.nav-links a{opacity:0.75; transition:opacity .2s;}
+.nav-links a:hover{opacity:1;}
+.nav-actions{display:flex; gap:10px; align-items:center;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 20px; border-radius:999px; font-weight:700; font-size:14px;
+  border:1px solid transparent; transition:transform .15s ease, box-shadow .15s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--coral); color:#fff;}
+.btn-primary:hover{box-shadow:0 8px 20px rgba(225,87,63,0.35);}
+.btn-ghost{background:transparent; border-color:var(--ink); color:var(--ink);}
+.btn-ghost:hover{background:var(--ink); color:#fff;}
+.btn-gold{background:var(--gold); color:var(--ink);}
+.btn-gold:hover{box-shadow:0 8px 20px rgba(232,163,61,0.4);}
+.btn-outline-light{background:transparent; border-color:rgba(255,255,255,0.6); color:#fff;}
+.btn-outline-light:hover{background:rgba(255,255,255,0.15);}
+.btn-block{width:100%;}
+.btn-sm{padding:8px 14px; font-size:12.5px;}
+.btn[disabled]{opacity:0.5; cursor:not-allowed;}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative; overflow:hidden;
+  background:linear-gradient(160deg, var(--ink) 0%, var(--teal) 55%, var(--teal-light) 100%);
+  color:#fff; padding:64px 0 0;
+}
+.hero-route{
+  position:absolute; inset:0; opacity:0.5; pointer-events:none;
+}
+.hero-inner{position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:20px 28px 90px; text-align:center;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
+  letter-spacing:0.14em; text-transform:uppercase; color:var(--gold);
+  background:rgba(232,163,61,0.14); border:1px solid rgba(232,163,61,0.4);
+  padding:7px 16px; border-radius:999px; margin-bottom:26px;
+}
+.hero h1{font-size:clamp(34px,5.4vw,62px); line-height:1.06; max-width:820px; margin:0 auto 18px;}
+.hero h1 em{font-style:italic; color:var(--gold);}
+.hero p{font-size:17px; color:rgba(255,255,255,0.78); max-width:560px; margin:0 auto 40px;}
+
+/* boarding-pass search card, the signature element */
+.search-pass{
+  position:relative; z-index:3; background:#fff; color:var(--ink);
+  border-radius:20px; box-shadow:var(--shadow); max-width:980px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 44px;
+  text-align:left;
+}
+.search-main{padding:26px 30px 22px;}
+.search-tabs{display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap;}
+.search-tab{
+  padding:8px 16px; border-radius:999px; font-size:13px; font-weight:700;
+  background:var(--sand); border:1px solid transparent; color:var(--muted);
+}
+.search-tab.active{background:var(--ink); color:#fff;}
+.triptype{display:flex; gap:18px; margin-bottom:16px; font-size:13.5px; font-weight:600;}
+.triptype label{display:flex; align-items:center; gap:6px; cursor:pointer;}
+.search-grid{display:grid; grid-template-columns:1.3fr 1.3fr 1fr 1fr 1fr; gap:14px;}
+.field{display:flex; flex-direction:column; gap:5px;}
+.field label{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);}
+.field select, .field input{
+  border:1px solid var(--line); border-radius:10px; padding:11px 12px; font-size:14.5px;
+  font-family:inherit; background:var(--sand); color:var(--ink);
+}
+.field select:focus, .field input:focus{outline:2px solid var(--teal-light); outline-offset:1px;}
+.search-stub{
+  background:var(--ink); border-radius:0 20px 20px 0; display:flex; align-items:center; justify-content:center;
+  background-image:radial-gradient(circle, var(--sand) 4px, transparent 4.5px);
+  background-size:16px 16px; background-position:8px 0;
+}
+.search-actionbar{
+  display:flex; align-items:center; justify-content:space-between; padding:16px 30px 24px; border-top:1px dashed var(--line); margin-top:16px;
+}
+.search-passcount{display:flex; gap:16px; font-size:13px; color:var(--muted); flex-wrap:wrap;}
+
+.hero-strip{
+  position:relative; z-index:2; display:flex; justify-content:center; gap:34px; padding:26px 20px 40px; flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,0.12); margin-top:40px;
+}
+.hero-strip .item{display:flex; align-items:center; gap:9px; font-size:13.5px; color:rgba(255,255,255,0.85); font-weight:600;}
+.hero-strip .dot{width:6px; height:6px; border-radius:50%; background:var(--gold);}
+
+/* ===== SECTIONS ===== */
+section{padding:78px 0;}
+.section-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:38px; gap:20px; flex-wrap:wrap;}
+.section-eyebrow{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color:var(--coral); margin-bottom:10px; display:block;}
+.section-head h2{font-size:clamp(26px,3.2vw,38px);}
+.section-sub{color:var(--muted); font-size:15px; max-width:480px;}
+
+.dest-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+.dest-card{
+  position:relative; border-radius:16px; overflow:hidden; aspect-ratio:3/4; cursor:pointer;
+  transition:transform .3s ease; background:var(--teal);
+}
+.dest-card:hover{transform:translateY(-6px);}
+.dest-card img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+.dest-card:hover img{transform:scale(1.08);}
+.dest-overlay{
+  position:absolute; inset:0; background:linear-gradient(0deg, rgba(11,32,39,0.88) 0%, rgba(11,32,39,0.05) 55%);
+  display:flex; flex-direction:column; justify-content:flex-end; padding:18px; color:#fff;
+}
+.dest-overlay .code{font-family:'IBM Plex Mono', monospace; font-size:11px; opacity:0.7; margin-bottom:4px;}
+.dest-overlay h4{font-size:19px; color:#fff;}
+.dest-overlay .price{font-size:13px; color:var(--gold); font-weight:700; margin-top:4px;}
+
+.pkg-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+.pkg-card{background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 10px 26px rgba(11,32,39,0.08); transition:transform .25s;}
+.pkg-card:hover{transform:translateY(-5px);}
+.pkg-img{height:190px; overflow:hidden;}
+.pkg-img img{width:100%; height:100%; object-fit:cover;}
+.pkg-body{padding:20px 22px 22px;}
+.pkg-tag{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal-light);}
+.pkg-body h4{font-size:19px; margin:8px 0 6px;}
+.pkg-meta{display:flex; gap:14px; font-size:12.5px; color:var(--muted); margin-bottom:14px;}
+.pkg-foot{display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:14px;}
+.pkg-price{font-size:20px; font-weight:700; font-family:'Fraunces',serif;}
+.pkg-price span{font-size:12px; font-weight:400; color:var(--muted); font-family:'Public Sans',sans-serif;}
+
+.review-strip{background:var(--ink); color:#fff;}
+.review-strip .section-eyebrow{color:var(--gold);}
+.review-strip .section-head h2{color:#fff;}
+.review-strip .section-sub{color:rgba(255,255,255,0.65);}
+.review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.review-card{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:24px;}
+.stars{color:var(--gold); font-size:14px; margin-bottom:12px; letter-spacing:2px;}
+.review-card p{font-size:14.5px; color:rgba(255,255,255,0.82); margin-bottom:18px;}
+.review-person{display:flex; align-items:center; gap:10px;}
+.review-avatar{width:38px; height:38px; border-radius:50%; background:var(--teal-light); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;}
+.review-person .name{font-weight:700; font-size:13.5px;}
+.review-person .loc{font-size:12px; color:rgba(255,255,255,0.5);}
+
+.trustbar{display:flex; justify-content:space-around; flex-wrap:wrap; gap:24px; padding:40px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.trust-item{text-align:center;}
+.trust-item .num{font-family:'Fraunces',serif; font-size:30px; font-weight:700; color:var(--teal);}
+.trust-item .lbl{font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:2px;}
+
+.newsletter{
+  background:linear-gradient(120deg, var(--teal) 0%, var(--teal-light) 100%);
+  border-radius:24px; padding:56px 50px; color:#fff; display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+}
+.newsletter h3{font-size:28px; margin-bottom:8px; color:#fff;}
+.newsletter p{color:rgba(255,255,255,0.75); font-size:14.5px;}
+.newsletter-form{display:flex; gap:10px; flex-wrap:wrap;}
+.newsletter-form input{
+  padding:13px 18px; border-radius:999px; border:none; min-width:260px; font-size:14px; font-family:inherit;
+}
+
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start;}
+.contact-card{background:#fff; border-radius:18px; padding:28px; box-shadow:0 10px 26px rgba(11,32,39,0.06);}
+.contact-row{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);}
+.contact-row:last-child{border-bottom:none;}
+.contact-ico{width:38px; height:38px; border-radius:10px; background:var(--sand); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px;}
+.contact-row .lbl{font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700;}
+.contact-row .val{font-size:14.5px; font-weight:600;}
+.map-embed{border-radius:18px; overflow:hidden; height:100%; min-height:340px; background:var(--sand-deep); position:relative;}
+.map-fake{position:absolute; inset:0; background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/40px 40px, var(--sand-deep);
+}
+.map-pin{position:absolute; top:44%; left:52%; width:34px; height:34px; border-radius:50% 50% 50% 0; background:var(--coral); transform:rotate(-45deg); box-shadow:0 6px 14px rgba(225,87,63,0.4);}
+.map-pin::after{content:""; position:absolute; inset:8px; background:#fff; border-radius:50%;}
+
+footer{background:var(--ink); color:rgba(255,255,255,0.7); padding:60px 0 26px;}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px; margin-bottom:40px;}
+.foot-col h5{color:#fff; font-family:'Public Sans',sans-serif; font-size:13.5px; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:16px;}
+.foot-col a{display:block; font-size:14px; margin-bottom:10px; opacity:0.75;}
+.foot-col a:hover{opacity:1;}
+.foot-social{display:flex; gap:10px; margin-top:14px;}
+.foot-social a{width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:14px;}
+.foot-bottom{display:flex; justify-content:space-between; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1); font-size:13px; flex-wrap:wrap; gap:10px;}
+
+/* floating buttons */
+.floaters{position:fixed; right:24px; bottom:24px; display:flex; flex-direction:column; gap:12px; z-index:300;}
+.floater{
+  width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:24px; box-shadow:0 10px 24px rgba(0,0,0,0.25); border:none;
+}
+.floater.wa{background:#25D366;}
+.floater.chat{background:var(--coral);}
+
+/* ===== BOOKING FLOW VIEWS ===== */
+.flow-header{background:var(--ink); color:#fff; padding:26px 0;}
+.flow-steps{display:flex; gap:0; align-items:center; font-size:13px; font-weight:600; flex-wrap:wrap;}
+.flow-step{display:flex; align-items:center; gap:8px; opacity:0.45;}
+.flow-step.active, .flow-step.done{opacity:1;}
+.flow-step .n{width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:12px;}
+.flow-step.active .n{background:var(--gold); color:var(--ink);}
+.flow-step.done .n{background:var(--teal-light);}
+.flow-sep{width:34px; height:1px; background:rgba(255,255,255,0.2); margin:0 6px;}
+
+.flow-body{padding:44px 0 90px;}
+.flow-layout{display:grid; grid-template-columns:1fr 340px; gap:30px; align-items:flex-start;}
+.card-panel{background:#fff; border-radius:18px; padding:28px; box-shadow:0 10px 26px rgba(11,32,39,0.07);}
+
+.result-card{display:grid; grid-template-columns:auto 1fr auto; gap:22px; align-items:center; padding:20px 0; border-bottom:1px solid var(--line);}
+.result-card:last-child{border-bottom:none;}
+.airline-badge{width:48px; height:48px; border-radius:12px; background:var(--sand); display:flex; align-items:center; justify-content:center; font-size:20px;}
+.result-route{display:flex; align-items:center; gap:14px; font-family:'Fraunces',serif; font-weight:600; font-size:19px;}
+.result-route .plane-line{flex:1; min-width:70px; height:1px; background:var(--line); position:relative;}
+.result-route .plane-line::after{content:"✈"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(90deg); font-size:12px; color:var(--muted); background:#fff; padding:0 4px;}
+.result-meta{display:flex; gap:16px; font-size:12.5px; color:var(--muted); margin-top:6px;}
+.result-price{text-align:right;}
+.result-price .amt{font-family:'Fraunces',serif; font-weight:700; font-size:22px;}
+.result-price .per{font-size:11.5px; color:var(--muted);}
+
+.summary-panel{position:sticky; top:90px;}
+.summary-row{display:flex; justify-content:space-between; font-size:14px; padding:9px 0; border-bottom:1px dashed var(--line);}
+.summary-row.total{border-bottom:none; font-weight:700; font-size:17px; padding-top:14px;}
+
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.form-grid .full{grid-column:1/-1;}
+.form-field{display:flex; flex-direction:column; gap:6px; margin-bottom:16px;}
+.form-field label{font-size:12.5px; font-weight:700; color:var(--ink);}
+.form-field input, .form-field select{
+  border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:14.5px; font-family:inherit; background:var(--sand);
+}
+
+.pay-options{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:22px;}
+.pay-opt{
+  border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; align-items:center; gap:12px; cursor:pointer; font-weight:600; font-size:14px; background:#fff;
+}
+.pay-opt input{accent-color:var(--teal);}
+.pay-opt.selected{border-color:var(--teal); background:rgba(17,75,84,0.05);}
+.pay-opt .ico{font-size:19px;}
+.pay-opt .tag{margin-left:auto; font-size:10.5px; font-weight:700; text-transform:uppercase; background:var(--gold); color:var(--ink); padding:3px 8px; border-radius:999px;}
+.pay-detail{background:var(--sand); border-radius:12px; padding:16px 18px; font-size:13.5px; color:var(--muted); margin-bottom:20px; display:none;}
+.pay-detail.active{display:block;}
+
+/* boarding pass ticket */
+.boarding-pass{
+  background:#fff; border-radius:20px; box-shadow:var(--shadow); overflow:hidden; display:grid; grid-template-columns:1fr 200px; position:relative;
+}
+.bp-main{padding:30px 32px;}
+.bp-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:26px;}
+.bp-brand{font-family:'Fraunces',serif; font-weight:700; font-size:18px; display:flex; align-items:center; gap:8px;}
+.bp-status{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:6px 12px; border-radius:999px;}
+.bp-status.confirmed{background:rgba(17,75,84,0.1); color:var(--teal);}
+.bp-status.pending{background:rgba(232,163,61,0.18); color:#8a5c0f;}
+.bp-route{display:flex; align-items:center; gap:20px; margin-bottom:26px;}
+.bp-city{font-family:'Fraunces',serif; font-size:30px; font-weight:700;}
+.bp-city .code{font-size:12px; color:var(--muted); font-family:'IBM Plex Mono',monospace; font-weight:400;}
+.bp-plane{flex:1; text-align:center; color:var(--muted); font-size:18px;}
+.bp-fields{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding-top:22px; border-top:1px dashed var(--line);}
+.bp-field .lbl{font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700; margin-bottom:4px;}
+.bp-field .val{font-size:14.5px; font-weight:600; font-family:'IBM Plex Mono',monospace;}
+.bp-stub{
+  border-left:2px dashed var(--line); padding:30px 22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:var(--sand);
+}
+.bp-stub .qr{background:#fff; padding:10px; border-radius:10px;}
+.bp-stub .bcode{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.05em; color:var(--muted); text-align:center;}
+.perf{position:absolute; width:22px; height:22px; border-radius:50%; background:var(--sand); left:calc(100% - 200px - 11px); z-index:2;}
+.perf.top{top:-11px;} .perf.bot{bottom:-11px;}
+
+.notice-box{display:flex; gap:12px; background:rgba(232,163,61,0.14); border:1px solid rgba(232,163,61,0.4); border-radius:12px; padding:14px 16px; font-size:13.5px; margin-bottom:22px;}
+
+/* admin */
+.admin-shell{display:grid; grid-template-columns:230px 1fr; min-height:640px;}
+.admin-side{background:var(--ink); color:#fff; padding:28px 18px;}
+.admin-side .logo{color:#fff; margin-bottom:30px; font-size:18px;}
+.admin-nav a{display:block; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:600; opacity:0.7; margin-bottom:4px;}
+.admin-nav a.active{background:rgba(255,255,255,0.1); opacity:1;}
+.admin-main{padding:32px 36px; background:var(--sand);}
+.stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:30px;}
+.stat-card{background:#fff; border-radius:14px; padding:20px 22px;}
+.stat-card .lbl{font-size:12px; color:var(--muted); font-weight:600; margin-bottom:8px;}
+.stat-card .val{font-family:'Fraunces',serif; font-size:26px; font-weight:700;}
+.stat-card .delta{font-size:12px; color:var(--teal); font-weight:700; margin-top:4px;}
+.admin-table{width:100%; background:#fff; border-radius:14px; overflow:hidden; border-collapse:collapse;}
+.admin-table th{text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); padding:14px 18px; background:var(--sand);}
+.admin-table td{padding:14px 18px; font-size:14px; border-top:1px solid var(--line);}
+.chip{font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(17,75,84,0.1); color:var(--teal);}
+.row-actions{display:flex; gap:8px;}
+.row-actions button{border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:600;}
+
+.scope-note{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 20px; font-size:13px; color:var(--muted); margin-top:26px;}
+.admin-tab{display:none;}
+.admin-tab.active{display:block;}
+.settings-card{background:#fff; border-radius:16px; padding:26px 28px; max-width:600px;}
+.settings-row{display:flex; gap:20px; align-items:flex-start; margin-bottom:20px;}
+.logo-preview{width:64px; height:64px; border-radius:50%; background:var(--teal); position:relative; flex-shrink:0; background-size:cover; background-position:center; border:1px solid var(--line);}
+.logo-preview.custom::after{content:none;}
+.logo-preview::after{content:"✈"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:26px; transform:rotate(35deg);}
+.file-btn{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:9px 16px; font-size:13px; font-weight:600; background:var(--sand); cursor:pointer;}
+.file-btn input{display:none;}
+.settings-toast{display:none; align-items:center; gap:8px; background:rgba(17,75,84,0.1); color:var(--teal); font-size:13px; font-weight:600; padding:10px 16px; border-radius:10px; margin-top:16px;}
+.settings-toast.show{display:flex;}
+
+@media (max-width:960px){
+  .nav-links{display:none;}
+  .search-grid{grid-template-columns:1fr 1fr;}
+  .dest-grid{grid-template-columns:repeat(2,1fr);}
+  .pkg-grid{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .flow-layout{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .boarding-pass{grid-template-columns:1fr;}
+  .admin-shell{grid-template-columns:1fr;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+  .search-pass{grid-template-columns:1fr;}
+  .search-stub{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-mark js-logo-mark"></span><span class="js-shortname">Flexxx</span> <span style="font-weight:400; opacity:.6;" class="js-tagline">Travel&nbsp;&amp;&nbsp;Tours</span></div>
+    <div class="nav-links">
+      <a href="#" onclick="showView('home');return false;">Home</a>
+      <a href="#destinations" onclick="showView('home')">Destinations</a>
+      <a href="#packages" onclick="showView('home')">Packages</a>
+      <a href="#contact" onclick="showView('home')">Contact</a>
+      <a href="#" onclick="showView('admin');return false;" style="opacity:.5;">Admin demo</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" onclick="showView('admin')" title="Admin panel demo" style="border-color:var(--gold); color:#8a5c0f;">⚙ Admin</button>
+      <button class="btn btn-ghost btn-sm" onclick="showView('home')">Sign in</button>
+      <button class="btn btn-primary btn-sm" onclick="jumpToSearch()">Book now</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HOME VIEW ============ -->
+<div id="view-home" class="view active">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">● Tirana · Direct &amp; connecting worldwide</span>
+      <h1>Fly, ride, sail &amp; stay — <em>booked in minutes.</em></h1>
+      <p>Flights, buses, trains, ferries, taxis, hotels, visas and insurance across Europe and beyond, all from one boarding pass.</p>
+
+      <div class="search-pass">
+        <div class="search-main">
+          <div class="search-tabs">
+            <div class="search-tab active" data-mode="flight">✈ Flights</div>
+            <div class="search-tab" data-mode="other">🚌 Bus</div>
+            <div class="search-tab" data-mode="other">🚆 Train</div>
+            <div class="search-tab" data-mode="other">🚢 Ferry</div>
+            <div class="search-tab" data-mode="other">🚖 Taxi</div>
+            <div class="search-tab" data-mode="other">🚗 Car rental</div>
+            <div class="search-tab" data-mode="other">🏨 Hotels</div>
+            <div class="search-tab" data-mode="other">🌍 Packages</div>
+          </div>
+          <div class="triptype">
+            <label><input type="radio" name="trip" checked> Round trip</label>
+            <label><input type="radio" name="trip"> One way</label>
+            <label><input type="radio" name="trip"> Multi-city</label>
+          </div>
+          <div class="search-grid">
+            <div class="field"><label>From</label>
+              <select id="s-from">
+                <option>Tirana (TIA)</option><option>Pristina (PRN)</option><option>Podgorica (TGD)</option><option>Skopje (SKP)</option>
+              </select>
+            </div>
+            <div class="field"><label>To</label>
+              <select id="s-to">
+                <option>Athens (ATH)</option><option>Rome (FCO)</option><option>Milan (MXP)</option><option>Munich (MUC)</option>
+                <option>Zurich (ZRH)</option><option>Paris (CDG)</option><option>Barcelona (BCN)</option><option>Istanbul (IST)</option>
+                <option>Vienna (VIE)</option><option>Brussels (BRU)</option><option>Amsterdam (AMS)</option><option>London (LHR)</option>
+                <option>New York (JFK)</option>
+              </select>
+            </div>
+            <div class="field"><label>Depart</label><input type="date" id="s-dep" value="2026-08-14"></div>
+            <div class="field"><label>Return</label><input type="date" id="s-ret" value="2026-08-21"></div>
+            <div class="field"><label>Cabin</label>
+              <select id="s-cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="search-stub"></div>
+      </div>
+      <div class="search-actionbar" style="max-width:980px; margin:0 auto; background:#fff; border-radius:0 0 20px 20px; margin-top:-2px; position:relative; z-index:3;">
+        <div class="search-passcount">
+          <span>👤 Adults <select id="s-adults" style="border:none; background:transparent; font-weight:600;"><option>1</option><option>2</option><option>3</option><option>4</option></select></span>
+          <span>🧒 Children <select id="s-children" style="border:none; background:transparent; font-weight:600;"><option>0</option><option>1</option><option>2</option></select></span>
+          <span>👶 Infants <select id="s-infants" style="border:none; background:transparent; font-weight:600;"><option>0</option><option>1</option></select></span>
+        </div>
+        <button class="btn btn-primary" onclick="runSearch()">Search flights</button>
+      </div>
+
+      <div class="hero-strip">
+        <div class="item"><span class="dot"></span>Secure checkout</div>
+        <div class="item"><span class="dot"></span>Instant e-tickets</div>
+        <div class="item"><span class="dot"></span>Pay at airport option</div>
+        <div class="item"><span class="dot"></span>24/7 live support</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="trustbar">
+      <div class="trust-item"><div class="num">180k+</div><div class="lbl">Trips booked</div></div>
+      <div class="trust-item"><div class="num">42</div><div class="lbl">Countries served</div></div>
+      <div class="trust-item"><div class="num">4.8/5</div><div class="lbl">Traveler rating</div></div>
+      <div class="trust-item"><div class="num">24/7</div><div class="lbl">Live support</div></div>
+    </div>
+  </section>
+
+  <section class="container" id="destinations">
+    <div class="section-head">
+      <div><span class="section-eyebrow">Featured destinations</span><h2>Where Flexxx flies from Tirana</h2></div>
+      <p class="section-sub">The most booked routes this month, from weekend hops to long-haul escapes.</p>
+    </div>
+    <div class="dest-grid" id="dest-grid"></div>
+  </section>
+
+  <section class="container" id="packages">
+    <div class="section-head">
+      <div><span class="section-eyebrow">Holiday packages</span><h2>Flight + stay, bundled and cheaper</h2></div>
+      <p class="section-sub">Curated packages combining flights, hotels and transfers.</p>
+    </div>
+    <div class="pkg-grid" id="pkg-grid"></div>
+  </section>
+
+  <section class="review-strip">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="section-eyebrow">Traveler reviews</span><h2>Trusted by travelers across the Balkans</h2></div>
+      </div>
+      <div class="review-grid">
+        <div class="review-card"><div class="stars">★★★★★</div><p>Booked our Rome flights and hotel together — cheaper than doing it separately, and the e-ticket with QR code made airport check-in painless.</p><div class="review-person"><div class="review-avatar">A.K.</div><div><div class="name">Ardit K.</div><div class="loc">Tirana</div></div></div></div>
+        <div class="review-card"><div class="stars">★★★★★</div><p>Loved the option to pay in cash at the airport counter — I could confirm the seat online first and settle payment before boarding.</p><div class="review-person"><div class="review-avatar">E.M.</div><div><div class="name">Elira M.</div><div class="loc">Durrës</div></div></div></div>
+        <div class="review-card"><div class="stars">★★★★★</div><p>Visa assistance plus flight booking in one place saved me two weeks of running between agencies for my Schengen trip.</p><div class="review-person"><div class="review-avatar">B.S.</div><div><div class="name">Blerim S.</div><div class="loc">Shkodër</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="newsletter">
+      <div>
+        <h3>Fare drops, straight to your inbox.</h3>
+        <p>Join 60,000+ travelers getting weekly deals from Tirana.</p>
+      </div>
+      <div class="newsletter-form">
+        <input type="email" placeholder="you@example.com">
+        <button class="btn btn-gold">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="contact">
+    <div class="section-head">
+      <div><span class="section-eyebrow">Get in touch</span><h2>Visit, call, or chat with our team</h2></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-row"><div class="contact-ico">📍</div><div><div class="lbl">Address</div><div class="val">Rruga e Kavajës 22, Tirana, Albania</div></div></div>
+        <div class="contact-row"><div class="contact-ico">📞</div><div><div class="lbl">Phone</div><div class="val">+355 4 222 3344</div></div></div>
+        <div class="contact-row"><div class="contact-ico">✉️</div><div><div class="lbl">Email</div><div class="val">hello@flexxxtravel.al</div></div></div>
+        <div class="contact-row"><div class="contact-ico">🕐</div><div><div class="lbl">Hours</div><div class="val">Mon–Sat, 09:00–19:00</div></div></div>
+      </div>
+      <div class="map-embed"><div class="map-fake"></div><div class="map-pin"></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <div class="logo" style="color:#fff; margin-bottom:14px;"><span class="logo-mark js-logo-mark"></span><span class="js-shortname">Flexxx</span></div>
+          <p style="font-size:13.5px; opacity:0.7; max-width:260px;">Your one-stop travel booking platform for flights, transport, stays and tours.</p>
+          <div class="foot-social">
+            <a href="#">f</a><a href="#">in</a><a href="#">ig</a><a href="#">yt</a>
+          </div>
+        </div>
+        <div class="foot-col"><h5>Book</h5><a href="#">Flights</a><a href="#">Hotels</a><a href="#">Bus & train</a><a href="#">Car rentals</a><a href="#">Visa assistance</a></div>
+        <div class="foot-col"><h5>Company</h5><a href="#">About us</a><a href="#">Careers</a><a href="#">Press</a><a href="#" onclick="showView('admin');return false;">Admin demo</a></div>
+        <div class="foot-col"><h5>Support</h5><a href="#">Help center</a><a href="#">Cancellations</a><a href="#">Privacy policy</a><a href="#">Terms & conditions</a></div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 <span class="js-fullname">Flexxx Travel & Tours</span>. All rights reserved.</span>
+        <span>Prices shown in EUR / ALL · Prototype data for demonstration</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ RESULTS VIEW ============ -->
+<div id="view-results" class="view">
+  <div class="flow-header"><div class="container"><div class="flow-steps">
+    <div class="flow-step done"><div class="n">✓</div>Search</div><div class="flow-sep"></div>
+    <div class="flow-step active"><div class="n">2</div>Select flight</div><div class="flow-sep"></div>
+    <div class="flow-step"><div class="n">3</div>Passenger details</div><div class="flow-sep"></div>
+    <div class="flow-step"><div class="n">4</div>Payment</div><div class="flow-sep"></div>
+    <div class="flow-step"><div class="n">5</div>Confirmation</div>
+  </div></div></div>
+  <div class="container flow-body">
+    <div class="flow-layout">
+      <div class="card-panel">
+        <h3 style="margin-bottom:6px;" id="results-title">Flights</h3>
+        <p class="section-sub" style="margin-bottom:18px;" id="results-sub"></p>
+        <div id="results-list"></div>
+      </div>
+      <div class="card-panel summary-panel">
+        <h4 style="margin-bottom:14px;">Trip summary</h4>
+        <div class="summary-row"><span>Route</span><span id="sum-route">—</span></div>
+        <div class="summary-row"><span>Dates</span><span id="sum-dates">—</span></div>
+        <div class="summary-row"><span>Passengers</span><span id="sum-pax">—</span></div>
+        <div class="summary-row"><span>Cabin</span><span id="sum-cabin">—</span></div>
+        <p style="font-size:12.5px; color:var(--muted); margin-top:14px;">Select a flight to continue to passenger details.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PASSENGER VIEW ============ -->
+<div id="view-passenger" class="view">
+  <div class="flow-header"><div class="container"><div class="flow-steps">
+    <div class="flow-step done"><div class="n">✓</div>Search</div><div class="flow-sep"></div>
+    <div class="flow-step done"><div class="n">✓</div>Select flight</div><div class="flow-sep"></div>
+    <div class="flow-step active"><div class="n">3</div>Passenger details</div><div class="flow-sep"></div>
+    <div class="flow-step"><div class="n">4</div>Payment</div><div class="flow-sep"></div>
+    <div class="flow-step"><div class="n">5</div>Confirmation</div>
+  </div></div></div>
+  <div class="container flow-body">
+    <div class="flow-layout">
+      <div class="card-panel">
+        <h3 style="margin-bottom:20px;">Lead passenger details</h3>
+        <div class="form-grid">
+          <div class="form-field"><label>Full name</label><input id="p-name" placeholder="As shown on passport" value="Elira Hoxha"></div>
+          <div class="form-field"><label>Email</label><input id="p-email" type="email" placeholder="you@example.com" value="elira.hoxha@example.com"></div>
+          <div class="form-field"><label>Phone</label><input id="p-phone" placeholder="+355 6X XXX XXXX" value="+355 69 123 4567"></div>
+          <div class="form-field"><label>Passport number</label><input id="p-passport" placeholder="AB1234567"></div>
+          <div class="form-field full"><label>Special requests (optional)</label><input placeholder="Wheelchair, meal preference, etc."></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:8px;">
+          <button class="btn btn-ghost" onclick="showView('results')">Back</button>
+          <button class="btn btn-primary" onclick="goToPayment()">Continue to payment</button>
+        </div>
+      </div>
+      <div class="card-panel summary-panel">
+        <h4 style="margin-bottom:14px;">Trip summary</h4>
+        <div class="summary-row"><span>Route</span><span id="sum-route2">—</span></div>
+        <div class="summary-row"><span>Airline</span><span id="sum-airline2">—</span></div>
+        <div class="summary-row"><span>Passengers</span><span id="sum-pax2">—</span></div>
+        <div class="summary-row total"><span>Total</span><span id="sum-total2">—</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAYMENT VIEW ============ -->
+<div id="view-payment" class="view">
+  <div class="flow-header"><div class="container"><div class="flow-steps">
+    <div class="flow-step done"><div class="n">✓</div>Search</div><div class="flow-sep"></div>
+    <div class="flow-step done"><div class="n">✓</div>Select flight</div><div class="flow-sep"></div>
+    <div class="flow-step done"><div class="n">✓</div>Passenger details</div><div class="flow-sep"></div>
+    <div class="flow-step active"><div class="n">4</div>Payment</div><div class="flow-sep"></div>
+    <div class="flow-step"><div class="n">5</div>Confirmation</div>
+  </div></div></div>
+  <div class="container flow-body">
+    <div class="flow-layout">
+      <div class="card-panel">
+        <h3 style="margin-bottom:20px;">Choose payment method</h3>
+        <div class="pay-options" id="pay-options">
+          <label class="pay-opt" data-method="card"><input type="radio" name="pay" checked><span class="ico">💳</span>Visa / Mastercard</label>
+          <label class="pay-opt" data-method="paypal"><input type="radio" name="pay"><span class="ico">🅿️</span>PayPal</label>
+          <label class="pay-opt" data-method="stripe"><input type="radio" name="pay"><span class="ico">🟣</span>Stripe checkout</label>
+          <label class="pay-opt" data-method="applepay"><input type="radio" name="pay"><span class="ico">🍎</span>Apple Pay</label>
+          <label class="pay-opt" data-method="googlepay"><input type="radio" name="pay"><span class="ico">🇬</span>Google Pay</label>
+          <label class="pay-opt" data-method="bank"><input type="radio" name="pay"><span class="ico">🏦</span>Bank transfer</label>
+          <label class="pay-opt" data-method="airport"><input type="radio" name="pay"><span class="ico">🛫</span>Pay at airport<span class="tag">New</span></label>
+          <label class="pay-opt" data-method="cash"><input type="radio" name="pay"><span class="ico">💵</span>Cash at office</label>
+        </div>
+
+        <div class="pay-detail" id="detail-card"><div class="form-grid">
+          <div class="form-field full"><label>Card number</label><input placeholder="4242 4242 4242 4242"></div>
+          <div class="form-field"><label>Expiry</label><input placeholder="MM/YY"></div>
+          <div class="form-field"><label>CVC</label><input placeholder="123"></div>
+        </div></div>
+        <div class="pay-detail" id="detail-paypal">You'll be redirected to PayPal to complete this payment securely.</div>
+        <div class="pay-detail" id="detail-stripe">You'll be redirected to Stripe's secure checkout page.</div>
+        <div class="pay-detail" id="detail-applepay">Confirm this booking with Apple Pay using your device's biometric authentication.</div>
+        <div class="pay-detail" id="detail-googlepay">Confirm this booking with Google Pay linked to your Google account.</div>
+        <div class="pay-detail" id="detail-bank">Bank transfer details will be emailed to you. Your seat is held for 24 hours pending payment.</div>
+        <div class="pay-detail" id="detail-airport">
+          <b style="color:var(--ink);">Pagesa në Aeroport — Pay at the airport.</b><br>
+          Your seat is reserved online now at no charge. Pay in cash or by card directly at the Flexxx check-in counter at the airport, no later than <b>2 hours before departure</b>. Your booking status will show as <i>Pending – Pay at Airport</i> until payment is collected, then your e-ticket unlocks automatically.
+        </div>
+        <div class="pay-detail" id="detail-cash">Visit any Flexxx Travel & Tours branch to pay in cash and collect your printed ticket.</div>
+
+        <div class="notice-box" id="airport-notice" style="display:none;">
+          ⚠️ <span>With <b>pay at airport</b>, your booking reference and QR check-in code are issued immediately, but the full e-ticket becomes available for download only after payment is confirmed at the counter.</span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:8px;">
+          <button class="btn btn-ghost" onclick="showView('passenger')">Back</button>
+          <button class="btn btn-primary" onclick="confirmBooking()">Confirm & book</button>
+        </div>
+      </div>
+      <div class="card-panel summary-panel">
+        <h4 style="margin-bottom:14px;">Trip summary</h4>
+        <div class="summary-row"><span>Route</span><span id="sum-route3">—</span></div>
+        <div class="summary-row"><span>Passenger</span><span id="sum-name3">—</span></div>
+        <div class="summary-row"><span>Base fare</span><span id="sum-base3">—</span></div>
+        <div class="summary-row"><span>Taxes & fees</span><span id="sum-tax3">—</span></div>
+        <div class="summary-row total"><span>Total due</span><span id="sum-total3">—</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONFIRMATION VIEW ============ -->
+<div id="view-confirmation" class="view">
+  <div class="flow-header"><div class="container"><div class="flow-steps">
+    <div class="flow-step done"><div class="n">✓</div>Search</div><div class="flow-sep"></div>
+    <div class="flow-step done"><div class="n">✓</div>Select flight</div><div class="flow-sep"></div>
+    <div class="flow-step done"><div class="n">✓</div>Passenger details</div><div class="flow-sep"></div>
+    <div class="flow-step done"><div class="n">✓</div>Payment</div><div class="flow-sep"></div>
+    <div class="flow-step active"><div class="n">5</div>Confirmation</div>
+  </div></div></div>
+  <div class="container flow-body" style="max-width:760px;">
+    <div style="text-align:center; margin-bottom:30px;">
+      <div style="width:64px; height:64px; border-radius:50%; background:rgba(17,75,84,0.1); color:var(--teal); display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 16px;">✓</div>
+      <h2 id="conf-title">Booking confirmed</h2>
+      <p class="section-sub" style="margin:8px auto 0;" id="conf-sub">A confirmation email has been sent with your booking details.</p>
+    </div>
+
+    <div class="boarding-pass" id="pass-card">
+      <div class="perf top"></div><div class="perf bot"></div>
+      <div class="bp-main">
+        <div class="bp-top">
+          <div class="bp-brand"><span class="logo-mark js-logo-mark" style="width:26px;height:26px;"></span><span class="js-shortname">Flexxx</span>&nbsp;Travel</div>
+          <div class="bp-status confirmed" id="bp-status">Confirmed</div>
+        </div>
+        <div class="bp-route">
+          <div class="bp-city" id="bp-from">TIA<div class="code" id="bp-from-name">Tirana</div></div>
+          <div class="bp-plane">✈ · · · · · · · · · ·</div>
+          <div class="bp-city" id="bp-to">ATH<div class="code" id="bp-to-name">Athens</div></div>
+        </div>
+        <div class="bp-fields">
+          <div class="bp-field"><div class="lbl">Passenger</div><div class="val" id="bp-name">—</div></div>
+          <div class="bp-field"><div class="lbl">Flight</div><div class="val" id="bp-flight">—</div></div>
+          <div class="bp-field"><div class="lbl">Date</div><div class="val" id="bp-date">—</div></div>
+          <div class="bp-field"><div class="lbl">Booking no.</div><div class="val" id="bp-ref">—</div></div>
+        </div>
+      </div>
+      <div class="bp-stub">
+        <div class="qr" id="qr-holder"></div>
+        <div class="bcode" id="barcode">|| ||| | |||| || |</div>
+        <div class="bcode" id="bp-ref-small">—</div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:12px; justify-content:center; margin-top:26px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="openTicket()">View e-ticket</button>
+      <button class="btn btn-ghost" onclick="window.print()">Print confirmation</button>
+      <button class="btn btn-ghost" onclick="showView('home')">Back to home</button>
+    </div>
+    <div class="scope-note" id="conf-note" style="max-width:560px; margin:26px auto 0; text-align:center;"></div>
+  </div>
+</div>
+
+<!-- ============ TICKET VIEW ============ -->
+<div id="view-ticket" class="view">
+  <div class="container flow-body" style="max-width:760px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <h2>Your e-ticket</h2>
+      <button class="btn btn-ghost btn-sm" onclick="showView('confirmation')">← Back to confirmation</button>
+    </div>
+    <div id="ticket-locked" style="display:none;">
+      <div class="notice-box">🔒 <span>This e-ticket unlocks once payment is confirmed at the airport counter. You can still use the QR booking reference above for check-in identification.</span></div>
+    </div>
+    <div class="boarding-pass" id="ticket-card">
+      <div class="perf top"></div><div class="perf bot"></div>
+      <div class="bp-main">
+        <div class="bp-top">
+          <div class="bp-brand"><span class="logo-mark js-logo-mark" style="width:26px;height:26px;"></span><span class="js-shortname">Flexxx</span>&nbsp;Travel</div>
+          <div class="bp-status confirmed" id="tk-status">Confirmed</div>
+        </div>
+        <div class="bp-route">
+          <div class="bp-city" id="tk-from">TIA<div class="code" id="tk-from-name">Tirana</div></div>
+          <div class="bp-plane">✈ · · · · · · · · · ·</div>
+          <div class="bp-city" id="tk-to">ATH<div class="code" id="tk-to-name">Athens</div></div>
+        </div>
+        <div class="bp-fields">
+          <div class="bp-field"><div class="lbl">Passenger</div><div class="val" id="tk-name">—</div></div>
+          <div class="bp-field"><div class="lbl">Seat</div><div class="val">14C</div></div>
+          <div class="bp-field"><div class="lbl">Gate</div><div class="val">B7</div></div>
+          <div class="bp-field"><div class="lbl">Boarding</div><div class="val" id="tk-boarding">—</div></div>
+        </div>
+      </div>
+      <div class="bp-stub">
+        <div class="qr" id="tk-qr-holder"></div>
+        <div class="bcode" id="tk-barcode">|| ||| | |||| || |</div>
+        <div class="bcode" id="tk-ref">—</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:12px; justify-content:center; margin-top:26px;">
+      <button class="btn btn-primary" id="tk-download" onclick="downloadTicket()">Download PDF ticket</button>
+      <button class="btn btn-ghost" onclick="window.print()">Print ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN VIEW ============ -->
+<div id="view-admin" class="view">
+  <div class="admin-shell">
+    <div class="admin-side">
+      <div class="logo"><span class="logo-mark js-logo-mark"></span><span class="js-shortname">Flexxx</span>&nbsp;admin</div>
+      <div class="admin-nav">
+        <a class="active" data-tab="dashboard" onclick="setAdminTab('dashboard', this)">Dashboard</a>
+        <a data-tab="flights" onclick="setAdminTab('flights', this)">Flights</a>
+        <a data-tab="buses" onclick="setAdminTab('buses', this)">Buses &amp; trains</a>
+        <a data-tab="hotels" onclick="setAdminTab('hotels', this)">Hotels</a>
+        <a data-tab="tours" onclick="setAdminTab('tours', this)">Tours</a>
+        <a data-tab="bookings" onclick="setAdminTab('bookings', this)">Bookings</a>
+        <a data-tab="users" onclick="setAdminTab('users', this)">Users</a>
+        <a data-tab="payments" onclick="setAdminTab('payments', this)">Payments</a>
+        <a data-tab="settings" onclick="setAdminTab('settings', this)">Site settings</a>
+      </div>
+    </div>
+    <div class="admin-main">
+
+      <div id="admin-tab-dashboard" class="admin-tab active">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+          <h2>Dashboard</h2>
+          <button class="btn btn-ghost btn-sm" onclick="showView('home')">Exit admin demo</button>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="lbl">Total revenue (MTD)</div><div class="val">€48,230</div><div class="delta">↑ 12.4% vs last month</div></div>
+          <div class="stat-card"><div class="lbl">Bookings today</div><div class="val">37</div><div class="delta">↑ 6 pending airport payment</div></div>
+          <div class="stat-card"><div class="lbl">Registered users</div><div class="val">18,904</div><div class="delta">↑ 214 this week</div></div>
+          <div class="stat-card"><div class="lbl">Live visitors</div><div class="val">142</div><div class="delta">on site right now</div></div>
+        </div>
+        <h3 style="margin-bottom:14px; font-size:18px;">Recent bookings</h3>
+        <table class="admin-table" id="admin-table">
+          <thead><tr><th>Booking no.</th><th>Passenger</th><th>Route</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-tab-settings" class="admin-tab">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+          <h2>Site settings</h2>
+          <button class="btn btn-ghost btn-sm" onclick="showView('home')">Exit admin demo</button>
+        </div>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="logo-preview js-logo-mark" id="settings-logo-preview"></div>
+            <div>
+              <label style="font-size:12.5px; font-weight:700; display:block; margin-bottom:8px;">Website logo</label>
+              <label class="file-btn">📤 Upload image<input type="file" accept="image/*" id="logo-file-input"></label>
+              <button class="btn btn-ghost btn-sm" style="margin-left:8px;" onclick="clearLogo()">Remove</button>
+              <p style="font-size:12px; color:var(--muted); margin-top:8px;">PNG or SVG, square works best. Shown in the nav, footer, tickets and admin panel.</p>
+            </div>
+          </div>
+          <div class="form-field"><label>Website name (full)</label><input id="settings-fullname" placeholder="Flexxx Travel & Tours"></div>
+          <div class="form-field"><label>Short name (logo text)</label><input id="settings-shortname" placeholder="Flexxx"></div>
+          <div class="form-field"><label>Tagline</label><input id="settings-tagline" placeholder="Travel & Tours"></div>
+          <div style="display:flex; gap:10px; margin-top:6px;">
+            <button class="btn btn-primary" onclick="saveSiteSettings()">Save changes</button>
+            <button class="btn btn-ghost" onclick="resetSiteSettings()">Reset to default</button>
+          </div>
+          <div class="settings-toast" id="settings-toast">✓ Saved — updated across the whole site</div>
+        </div>
+        <div class="scope-note" style="max-width:600px;">Changes here apply live across this preview (nav, footer, tickets, admin panel) for the current session. In production this would write to the database so it persists and applies for every visitor.</div>
+      </div>
+
+      <div id="admin-tab-placeholder" class="admin-tab">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+          <h2 id="placeholder-title">Flights</h2>
+          <button class="btn btn-ghost btn-sm" onclick="showView('home')">Exit admin demo</button>
+        </div>
+        <div class="scope-note">This section is a placeholder in the prototype. In production, this is where full add / edit / delete management would live, backed by a real database and authenticated API — happy to scope that as the next build phase.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="floaters">
+  <a class="floater wa" href="#" title="WhatsApp us" onclick="return false;">🟢</a>
+  <a class="floater chat" href="#" title="Live support" onclick="return false;">💬</a>
+</div>
+
+
+<script>
+/* ---------- data ---------- */
+const destinations = [
+  {code:'ATH', name:'Athens', country:'Greece', price:'€89', img:'https://images.unsplash.com/photo-1555993539-1732b0258235?w=500&q=80'},
+  {code:'FCO', name:'Rome', country:'Italy', price:'€119', img:'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=500&q=80'},
+  {code:'BCN', name:'Barcelona', country:'Spain', price:'€145', img:'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=500&q=80'},
+  {code:'IST', name:'Istanbul', country:'Turkey', price:'€99', img:'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=500&q=80'},
+  {code:'MUC', name:'Munich', country:'Germany', price:'€159', img:'https://images.unsplash.com/photo-1595867818082-083862f3d630?w=500&q=80'},
+  {code:'ZRH', name:'Zurich', country:'Switzerland', price:'€189', img:'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=500&q=80'},
+  {code:'CDG', name:'Paris', country:'France', price:'€169', img:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&q=80'},
+  {code:'LHR', name:'London', country:'United Kingdom', price:'€209', img:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&q=80'}
+];
+const packages = [
+  {tag:'7 days · flight + hotel', name:'Greek Islands Escape', meta:'Athens & Santorini', nights:'7 nights · 4★', price:'€649', img:'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600&q=80'},
+  {tag:'5 days · flight + hotel', name:'Roman Holiday', meta:'Rome city break', nights:'5 nights · 4★', price:'€459', img:'https://images.unsplash.com/photo-1531572753322-ad063cecc140?w=600&q=80'},
+  {tag:'6 days · flight + hotel', name:'Swiss Alps Retreat', meta:'Zurich & Interlaken', nights:'6 nights · 5★', price:'€899', img:'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=600&q=80'}
+];
+const airlines = ['Aegean Airlines','Wizz Air','Lufthansa','Turkish Airlines','Swiss Air'];
+
+let searchState = {};
+let selectedFlight = null;
+let passenger = {};
+let paymentMethod = 'card';
+let currentBooking = null;
+
+/* ---------- render home content ---------- */
+function renderDestinations(){
+  document.getElementById('dest-grid').innerHTML = destinations.map(d => `
+    <div class="dest-card" onclick="quickSearch('${d.name} (${d.code})')">
+      <img src="${d.img}" alt="${d.name}, ${d.country}" onerror="this.style.display='none'">
+      <div class="dest-overlay">
+        <div class="code">${d.code}</div>
+        <h4>${d.name}</h4>
+        <div class="price">from ${d.price}</div>
+      </div>
+    </div>`).join('');
+}
+function renderPackages(){
+  document.getElementById('pkg-grid').innerHTML = packages.map(p => `
+    <div class="pkg-card">
+      <div class="pkg-img"><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'"></div>
+      <div class="pkg-body">
+        <div class="pkg-tag">${p.tag}</div>
+        <h4>${p.name}</h4>
+        <div class="pkg-meta"><span>${p.meta}</span><span>${p.nights}</span></div>
+        <div class="pkg-foot"><div class="pkg-price">${p.price}<span> / person</span></div><button class="btn btn-primary btn-sm" onclick="jumpToSearch()">Book</button></div>
+      </div>
+    </div>`).join('');
+}
+renderDestinations(); renderPackages();
+
+function quickSearch(dest){
+  document.getElementById('s-to').value = dest;
+  jumpToSearch();
+}
+function jumpToSearch(){ window.scrollTo({top:0, behavior:'smooth'}); }
+
+/* ---------- views ---------- */
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  if(id==='admin') renderAdminTable();
+}
+
+/* ---------- search & results ---------- */
+function runSearch(){
+  searchState = {
+    from: document.getElementById('s-from').value,
+    to: document.getElementById('s-to').value,
+    dep: document.getElementById('s-dep').value,
+    ret: document.getElementById('s-ret').value,
+    cabin: document.getElementById('s-cabin').value,
+    adults: parseInt(document.getElementById('s-adults').value),
+    children: parseInt(document.getElementById('s-children').value),
+    infants: parseInt(document.getElementById('s-infants').value)
+  };
+  const totalPax = searchState.adults + searchState.children + searchState.infants;
+
+  document.getElementById('results-title').textContent = `${searchState.from} → ${searchState.to}`;
+  document.getElementById('results-sub').textContent = `${searchState.dep} · ${totalPax} passenger${totalPax>1?'s':''} · ${searchState.cabin}`;
+  document.getElementById('sum-route').textContent = `${searchState.from.split(' ')[0]} → ${searchState.to.split(' ')[0]}`;
+  document.getElementById('sum-dates').textContent = `${searchState.dep} – ${searchState.ret}`;
+  document.getElementById('sum-pax').textContent = totalPax;
+  document.getElementById('sum-cabin').textContent = searchState.cabin;
+
+  const list = document.getElementById('results-list');
+  list.innerHTML = '';
+  for(let i=0;i<4;i++){
+    const airline = airlines[i % airlines.length];
+    const basePrice = 79 + i*38 + (searchState.cabin==='Business'?260:searchState.cabin==='First'?520:0);
+    const dep = `0${6+i*3}:${i%2?'15':'40'}`;
+    const dur = `${2+i}h ${15+i*5}m`;
+    const stops = i===0? 'Direct' : `${i} stop${i>1?'s':''}`;
+    const flight = {airline, basePrice, dep, dur, stops, seats: 9-i, flightNo:`FX${340+i*11}`, baggage: i%2? '20kg checked + cabin' : 'Cabin bag only'};
+    const div = document.createElement('div');
+    div.className = 'result-card';
+    div.innerHTML = `
+      <div class="airline-badge">✈</div>
+      <div>
+        <div class="result-route"><span>${dep}</span><span class="plane-line"></span><span>${addMins(dep,dur)}</span></div>
+        <div class="result-meta"><span>${airline}</span><span>${flight.flightNo}</span><span>${dur}</span><span>${stops}</span><span>${flight.baggage}</span><span>${flight.seats} seats left</span></div>
+      </div>
+      <div class="result-price">
+        <div class="amt">€${flight.basePrice}</div>
+        <div class="per">per passenger</div>
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick='selectFlight(${JSON.stringify(flight).replace(/'/g,"&#39;")})'>Select</button>
+      </div>`;
+    list.appendChild(div);
+  }
+  showView('results');
+}
+function addMins(time, durStr){
+  const [h,m] = time.split(':').map(Number);
+  const dm = durStr.match(/(\d+)h\s*(\d+)?/);
+  const addH = parseInt(dm[1]||0), addM = parseInt(dm[2]||0);
+  let total = h*60+m+addH*60+addM;
+  total = total % (24*60);
+  const nh = Math.floor(total/60).toString().padStart(2,'0');
+  const nm = (total%60).toString().padStart(2,'0');
+  return `${nh}:${nm}`;
+}
+function selectFlight(flight){
+  selectedFlight = flight;
+  const totalPax = searchState.adults + searchState.children + searchState.infants;
+  const total = flight.basePrice * totalPax;
+  document.getElementById('sum-route2').textContent = `${searchState.from.split(' ')[0]} → ${searchState.to.split(' ')[0]}`;
+  document.getElementById('sum-airline2').textContent = `${flight.airline} · ${flight.flightNo}`;
+  document.getElementById('sum-pax2').textContent = totalPax;
+  document.getElementById('sum-total2').textContent = `€${total}`;
+  showView('passenger');
+}
+
+/* ---------- passenger ---------- */
+function goToPayment(){
+  passenger = {
+    name: document.getElementById('p-name').value || 'Guest passenger',
+    email: document.getElementById('p-email').value,
+    phone: document.getElementById('p-phone').value,
+    passport: document.getElementById('p-passport').value
+  };
+  const totalPax = searchState.adults + searchState.children + searchState.infants;
+  const base = selectedFlight.basePrice * totalPax;
+  const tax = Math.round(base*0.12);
+  document.getElementById('sum-route3').textContent = `${searchState.from.split(' ')[0]} → ${searchState.to.split(' ')[0]}`;
+  document.getElementById('sum-name3').textContent = passenger.name;
+  document.getElementById('sum-base3').textContent = `€${base}`;
+  document.getElementById('sum-tax3').textContent = `€${tax}`;
+  document.getElementById('sum-total3').textContent = `€${base+tax}`;
+  showView('payment');
+}
+
+/* ---------- payment ---------- */
+document.querySelectorAll('.pay-opt').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('selected'));
+    opt.classList.add('selected');
+    opt.querySelector('input').checked = true;
+    paymentMethod = opt.dataset.method;
+    document.querySelectorAll('.pay-detail').forEach(d=>d.classList.remove('active'));
+    document.getElementById('detail-'+paymentMethod).classList.add('active');
+    document.getElementById('airport-notice').style.display = paymentMethod==='airport' ? 'flex' : 'none';
+  });
+});
+document.querySelector('.pay-opt').classList.add('selected');
+document.getElementById('detail-card').classList.add('active');
+
+/* ---------- confirm & booking ---------- */
+function refCode(){
+  return 'FX' + Math.random().toString(36).substring(2,8).toUpperCase();
+}
+function confirmBooking(){
+  const ref = refCode();
+  const pending = paymentMethod === 'airport';
+  currentBooking = {
+    ref, pending,
+    from: searchState.from, to: searchState.to,
+    fromCode: searchState.from.match(/\(([^)]+)\)/)[1],
+    toCode: searchState.to.match(/\(([^)]+)\)/)[1],
+    fromName: searchState.from.split(' (')[0],
+    toName: searchState.to.split(' (')[0],
+    date: searchState.dep,
+    flight: selectedFlight,
+    passenger: passenger.name,
+    method: paymentMethod
+  };
+  document.getElementById('conf-title').textContent = pending ? 'Seat reserved — payment pending' : 'Booking confirmed';
+  document.getElementById('conf-sub').textContent = pending
+    ? 'Pay at the airport check-in counter to unlock your full e-ticket. Your QR reference is valid for check-in identification now.'
+    : `A confirmation email has been sent to ${passenger.email || 'your inbox'} with your booking details.`;
+  document.getElementById('bp-status').textContent = pending ? 'Pending – pay at airport' : 'Confirmed';
+  document.getElementById('bp-status').className = 'bp-status ' + (pending?'pending':'confirmed');
+  document.getElementById('bp-from').childNodes[0].textContent = currentBooking.fromCode + ' ';
+  document.getElementById('bp-from-name').textContent = currentBooking.fromName;
+  document.getElementById('bp-to').childNodes[0].textContent = currentBooking.toCode + ' ';
+  document.getElementById('bp-to-name').textContent = currentBooking.toName;
+  document.getElementById('bp-name').textContent = passenger.name;
+  document.getElementById('bp-flight').textContent = `${selectedFlight.airline} · ${selectedFlight.flightNo}`;
+  document.getElementById('bp-date').textContent = searchState.dep;
+  document.getElementById('bp-ref').textContent = ref;
+  document.getElementById('bp-ref-small').textContent = ref;
+  document.getElementById('qr-holder').innerHTML = '';
+  new QRCode(document.getElementById('qr-holder'), {text: `FLEXXX|${ref}|${currentBooking.fromCode}-${currentBooking.toCode}|${searchState.dep}`, width:96, height:96, colorDark:'#0B2027', colorLight:'#ffffff'});
+
+  document.getElementById('conf-note').textContent = pending
+    ? 'Access granted: you can open your confirmation and QR check-in code now. The downloadable e-ticket will unlock once payment is confirmed at the airport counter.'
+    : 'Access granted: your confirmation and full e-ticket are both available to view and download now.';
+
+  showView('confirmation');
+}
+
+function openTicket(){
+  const b = currentBooking;
+  document.getElementById('tk-status').textContent = b.pending ? 'Pending – pay at airport' : 'Confirmed';
+  document.getElementById('tk-status').className = 'bp-status ' + (b.pending?'pending':'confirmed');
+  document.getElementById('tk-from').childNodes[0].textContent = b.fromCode + ' ';
+  document.getElementById('tk-from-name').textContent = b.fromName;
+  document.getElementById('tk-to').childNodes[0].textContent = b.toCode + ' ';
+  document.getElementById('tk-to-name').textContent = b.toName;
+  document.getElementById('tk-name').textContent = b.passenger;
+  document.getElementById('tk-boarding').textContent = addMins(b.flight.dep, '-0h 30m'.replace('-','')) === b.flight.dep ? b.flight.dep : subMins(b.flight.dep,30);
+  document.getElementById('tk-ref').textContent = b.ref;
+  document.getElementById('tk-qr-holder').innerHTML = '';
+  new QRCode(document.getElementById('tk-qr-holder'), {text: `FLEXXX|${b.ref}|${b.fromCode}-${b.toCode}|${b.date}`, width:96, height:96, colorDark:'#0B2027', colorLight:'#ffffff'});
+  document.getElementById('ticket-locked').style.display = b.pending ? 'block' : 'none';
+  document.getElementById('ticket-card').style.opacity = b.pending ? '0.55' : '1';
+  document.getElementById('tk-download').disabled = b.pending;
+  document.getElementById('tk-download').textContent = b.pending ? 'Available after payment' : 'Download PDF ticket';
+  showView('ticket');
+}
+function subMins(time, mins){
+  const [h,m] = time.split(':').map(Number);
+  let total = h*60+m-mins;
+  if(total<0) total += 24*60;
+  return `${Math.floor(total/60).toString().padStart(2,'0')}:${(total%60).toString().padStart(2,'0')}`;
+}
+function downloadTicket(){
+  if(!currentBooking || currentBooking.pending) return;
+  const b = currentBooking;
+  const content = `FLEXXX TRAVEL & TOURS - E-TICKET
+Booking reference: ${b.ref}
+Passenger: ${b.passenger}
+Route: ${b.fromName} (${b.fromCode}) -> ${b.toName} (${b.toCode})
+Flight: ${b.flight.airline} ${b.flight.flightNo}
+Date: ${b.date}
+Departure: ${b.flight.dep}
+Status: Confirmed
+Payment method: ${b.method}
+--
+This is a prototype ticket generated for demonstration purposes.`;
+  const blob = new Blob([content], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `Flexxx-eticket-${b.ref}.txt`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- site settings (name & logo control) ---------- */
+const defaultSettings = {fullName:'Flexxx Travel & Tours', shortName:'Flexxx', tagline:'Travel & Tours', logoDataUrl:null};
+let siteSettings = Object.assign({}, defaultSettings);
+
+function applySiteSettings(){
+  document.title = siteSettings.fullName;
+  document.querySelectorAll('.js-shortname').forEach(el=>el.textContent = siteSettings.shortName);
+  document.querySelectorAll('.js-tagline').forEach(el=>el.textContent = siteSettings.tagline);
+  document.querySelectorAll('.js-fullname').forEach(el=>el.textContent = siteSettings.fullName);
+  document.querySelectorAll('.js-logo-mark').forEach(el=>{
+    if(siteSettings.logoDataUrl){
+      el.style.backgroundImage = `url(${siteSettings.logoDataUrl})`;
+      el.classList.add('custom');
+    } else {
+      el.style.backgroundImage = '';
+      el.classList.remove('custom');
+    }
+  });
+  document.getElementById('settings-fullname').value = siteSettings.fullName;
+  document.getElementById('settings-shortname').value = siteSettings.shortName;
+  document.getElementById('settings-tagline').value = siteSettings.tagline;
+}
+function saveSiteSettings(){
+  siteSettings.fullName = document.getElementById('settings-fullname').value.trim() || defaultSettings.fullName;
+  siteSettings.shortName = document.getElementById('settings-shortname').value.trim() || defaultSettings.shortName;
+  siteSettings.tagline = document.getElementById('settings-tagline').value.trim() || defaultSettings.tagline;
+  applySiteSettings();
+  const toast = document.getElementById('settings-toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 2600);
+}
+function resetSiteSettings(){
+  siteSettings = Object.assign({}, defaultSettings);
+  applySiteSettings();
+}
+function clearLogo(){
+  siteSettings.logoDataUrl = null;
+  applySiteSettings();
+}
+document.getElementById('logo-file-input').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    siteSettings.logoDataUrl = ev.target.result;
+    applySiteSettings();
+  };
+  reader.readAsDataURL(file);
+});
+applySiteSettings();
+
+/* ---------- admin tab switching ---------- */
+const placeholderLabels = {flights:'Flights', buses:'Buses & trains', hotels:'Hotels', tours:'Tours', bookings:'Bookings', users:'Users', payments:'Payments'};
+function setAdminTab(tab, linkEl){
+  document.querySelectorAll('.admin-nav a').forEach(a=>a.classList.remove('active'));
+  if(linkEl) linkEl.classList.add('active');
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  if(tab==='dashboard'){
+    document.getElementById('admin-tab-dashboard').classList.add('active');
+  } else if(tab==='settings'){
+    document.getElementById('admin-tab-settings').classList.add('active');
+  } else {
+    document.getElementById('placeholder-title').textContent = placeholderLabels[tab] || tab;
+    document.getElementById('admin-tab-placeholder').classList.add('active');
+  }
+}
+
+/* ---------- admin ---------- */
+function renderAdminTable(){
+  const rows = [
+    {ref:'FX8K2Q1L', name:'Elira Hoxha', route:'TIA → ATH', pay:'Pay at airport', status:'pending'},
+    {ref:'FX3N9P0R', name:'Ardit Krasniqi', route:'TIA → FCO', pay:'Visa card', status:'confirmed'},
+    {ref:'FX7T4M2S', name:'Blerim Shala', route:'TIA → IST', pay:'PayPal', status:'confirmed'},
+    {ref:'FX1V6X8Y', name:'Sara Doko', route:'TIA → MUC', pay:'Bank transfer', status:'pending'}
+  ];
+  document.getElementById('admin-tbody').innerHTML = rows.map(r=>`
+    <tr>
+      <td class="mono">${r.ref}</td><td>${r.name}</td><td>${r.route}</td><td>${r.pay}</td>
+      <td><span class="chip" style="${r.status==='pending'?'background:rgba(232,163,61,0.18);color:#8a5c0f;':''}">${r.status}</span></td>
+      <td><div class="row-actions"><button>View</button><button>Refund</button></div></td>
+    </tr>`).join('');
+}
+</script>
+</body>
+</html>
